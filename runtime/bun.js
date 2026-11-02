@@ -23,9 +23,5 @@ export async function load(file, paths) {
   database.run("PRAGMA journal_mode = wal");
   database.loadExtension(paths.extension || extensionPath);
 
-  const prepare = database.prepare.bind(database);
-  database.prepare = (...args) =>
-    Object.assign(prepare(...args), { reader: true });
-
   return { database, env: "bun" };
 }
